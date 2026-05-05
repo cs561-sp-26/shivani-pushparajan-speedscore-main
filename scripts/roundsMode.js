@@ -217,6 +217,29 @@ const thisRound = document.getElementById("r-" + GlobalUserData.rounds[rowIndex]
 writeRoundToTable(thisRound,rowIndex);
 }
 
+
+/*************************************************************************
+* @function confirmDelete
+* @desc
+* Opens the "Confirm Delete Round" modal dialog box for user to confirm
+* or cancel deletion of a round.
+* @param roundId: the unique round number of the round to delete
+* @global GlobalRoundIndex: set to index of round to delete
+* @global GlobalUserData: the current user's data object
+*************************************************************************/
+function confirmDelete(roundId) {
+  for (GlobalRoundIndex = 0; GlobalRoundIndex < GlobalUserData.rounds.length;
+       ++GlobalRoundIndex) {
+    if (GlobalUserData.rounds[GlobalRoundIndex].roundNum === roundId) {
+      break;
+    }
+  }
+  const deleteModal =
+    new bootstrap.Modal(document.getElementById('confirmDeleteRoundModal'));
+  document.getElementById('confirmDeleteBtn').onclick = deleteRound;
+  deleteModal.show();
+}
+
 /*************************************************************************
 * @function populateRoundsTable 
 * @desc 
