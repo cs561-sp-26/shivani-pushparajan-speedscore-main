@@ -217,6 +217,31 @@ const thisRound = document.getElementById("r-" + GlobalUserData.rounds[rowIndex]
 writeRoundToTable(thisRound,rowIndex);
 }
 
+/*************************************************************************
+* @function deleteRound
+* @desc
+* Deletes the round at GlobalRoundIndex from GlobalUserData.rounds,
+* saves to localStorage, and removes the row from the Rounds table.
+* @global GlobalRoundIndex: index of round to delete
+* @global GlobalUserData: the current user's data object
+*************************************************************************/
+function deleteRound() {
+  const roundId = GlobalUserData.rounds[GlobalRoundIndex].roundNum;
+  GlobalUserData.rounds.splice(GlobalRoundIndex, 1);
+  localStorage.setItem(GlobalUserData.accountInfo.email,
+    JSON.stringify(GlobalUserData));
+  const deleteModal =
+    bootstrap.Modal.getInstance(document.getElementById('confirmDeleteRoundModal'));
+  deleteModal.hide();
+  document.getElementById("r-" + roundId).remove();
+  if (GlobalUserData.rounds.length === 0) {
+    const emptyRow = GlobalRoundsTable.querySelector("tbody").insertRow(0);
+    emptyRow.innerHTML = "<td colspan='9' class='centered'>No rounds logged</td>";
+  } else {
+    GlobalRoundsTableCaption.textContent =
+      "Table displaying " + GlobalUserData.rounds.length + " speedgolf rounds";
+  }
+}
 
 /*************************************************************************
 * @function confirmDelete
